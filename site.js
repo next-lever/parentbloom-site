@@ -16,6 +16,7 @@ const ready = active && ["contact","emailConsent","unsubscribe"].every(k => vali
 const sales = ready && config.cohortStart && valid("refunds") && valid("guidelines") &&
   ["full","monthly"].every(k => valid(k, /^buy\.stripe\.com$/)) && config.full !== config.monthly;
 const available = {
+  contact: active && valid("contact"),
   zoom: ready && config.webinarPacific && valid("calendar") && valid("zoom", /(^|\.)zoom\.(us|com)$/),
   calendar: ready && config.webinarPacific && valid("calendar"),
   full: sales, monthly: sales, refunds: active && valid("refunds")

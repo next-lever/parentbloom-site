@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#162F29"/>
+  <circle cx="1007" cy="240" r="174" fill="#DFE9E4"/>
+  <circle cx="1007" cy="215" r="88" fill="#EFA93A"/>
+  <path d="M1200 630H0v-73q460 80 830-207t370 280" fill="#2D6B59"/>
+  <path d="M1200 303Q962 313 769 630h431" fill="#DFE9E4"/>
+  <path d="M1200 395Q966 410 889 630h311" fill="#F3F6F3"/>
+  <g fill="#F3F6F3" font-family="Georgia, DejaVu Serif, serif">
+    <text x="76" y="113" font-size="47">ParentBloom Coaching</text>
+    <text x="70" y="301" font-size="93">Three steps for</text>
+    <text x="70" y="407" font-size="93" font-style="italic" fill="#EFA93A">hard moments</text>
+  </g>
+  <text x="77" y="495" fill="#DFE9E4" font-size="33" font-family="Arial, DejaVu Sans, sans-serif">Practical coaching for parents of kids ages 0–5</text>
+</svg>
