@@ -47,3 +47,7 @@ nav{font-size:.84rem;gap:1rem}
 img{max-width:380px;justify-self:center}
 h1{font-size:clamp(2.2rem,10vw,4rem)}
 }
+.webinar-bar{padding:.65rem 5%;background:var(--ink);color:white;text-align:center;font-size:.9rem}
+.webinar-bar a{color:var(--sun);white-space:nowrap}
+.end p{margin:0;max-width:48ch}
+#enrollment{scroll-margin-top:1.5rem}
