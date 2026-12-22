@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480">
+<defs>
+<clipPath id="hill"><path d="M12 253C12 109 111 9 248 9S488 107 488 253v127q0 84-84 84H96q-84 0-84-84Z"/></clipPath>
+<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g clip-path="url(#hill)">
+<path fill="#DFE9E4" d="M0 0h500v480H0z"/>
+<circle cx="342" cy="127" r="59" fill="#EFA93A"/>
+<path fill="#F3F6F3" d="M44 149q0-24 26-24a36 36 0 0 1 71-3q30-5 34 27Zm205 68q4-19 25-19a25 25 0 0 1 50-4q30-3 32 23Z"/>
+<path fill="#a4c6b6" d="M0 260Q80 220 230 290T500 239V480H0"/>
+<path fill="#2D6B59" d="M0 314Q159 375 500 262V480H0"/>
+<path fill="#162F29" d="M0 411Q180 360 500 426V480H0"/>
+<g fill="#162F29"><ellipse cx="53" cy="260" rx="43" ry="94"/><ellipse cx="459" cy="240" rx="57" ry="128"/></g>
+<path fill="none" stroke="#83ad99" stroke-width="5" d="M53 370V223m0 62-23-28m429 78V200m0 64 32-55m-32 86-30-41"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#162F29" stroke-width="11" d="m99 373 68-186q13-29 41-12l26 21m-90 174 64-174m-91 135h39m-28-34h41m-30-34h41m-29-34h41"/>
+<path stroke="#F3F6F3" stroke-width="9" d="m90 368 68-186q13-29 41-12l26 21"/>
+<path stroke="#162F29" stroke-width="22" d="M173 210h56c56 0 41 159 164 152"/>
+<path stroke="#EFA93A" stroke-width="27" d="M172 197h56c56 0 41 159 164 152"/>
+<path stroke="#ffda8a" stroke-width="6" d="M177 190h51c56 0 41 159 164 152"/>
+<path stroke="#F3F6F3" stroke-width="4" d="m240 403-5-10m14 10 5-13m70 51 7-9m-18 10-2-9"/>
+</g>
+<path filter="url(#grain)" opacity=".11" d="M0 0h500v480H0z"/>
+</g></svg>
