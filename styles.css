@@ -103,3 +103,41 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
  .portrait{float:left;width:4.6rem;margin:0 1.1rem 1rem 0;border-width:3px;border-radius:5rem 5rem 1rem 1rem}
  .meet h2+p{clear:both}
 }
+
+/* Training and program introductions */
+.portrait{aspect-ratio:4/5;object-position:center}
+.training h1{font-size:clamp(2.4rem,4.75vw,4.5rem)}
+.feature{grid-template-areas:"intro action" "preview action";row-gap:1.4rem;padding-block:clamp(2rem,4vw,4rem)}
+.feature>div:first-child{grid-area:intro;align-self:end}
+.feature aside{grid-area:action}
+.feature .film{grid-area:preview;align-self:start}
+.feature .lead,.schedule{margin:1rem 0 0}
+.schedule{font-size:.93rem}
+.everyday{background:white}
+.everyday .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:9%;max-width:66rem}
+.everyday h3{margin-top:0}
+.everyday h3+p+h3{margin-top:1.6rem}
+.everyday p:last-child{margin-bottom:0}
+.film{aspect-ratio:16/9;width:100%;min-width:0;overflow:hidden;border-radius:1.3rem;background:var(--ink);color:white;container-type:inline-size}
+.film video{display:block;width:100%;height:100%;object-fit:contain}
+.still{display:grid;grid-template-columns:56% 44%;height:100%;align-items:center;text-align:left;padding:6%;background:linear-gradient(120deg,#162f29 40%,#2d6b59)}
+.still svg{width:100%;height:auto}
+.still img{max-width:none}
+.still strong{display:block;font:500 6cqw/1.1 Lora,Georgia,serif;letter-spacing:-.04em;margin:3cqw 0}
+.still span{font-size:2.6cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffcb74}
+.still small{font-size:3.3cqw;color:var(--mint)}
+.bio+footer .wrap{justify-content:center;text-align:center;max-width:30rem}
+.bio+footer{padding:1.8rem 0}
+.bio{max-width:27rem;text-align:center;padding:1.6rem 0 2rem}
+.bio .portrait{float:none;display:block;width:6rem;margin:0 auto .75rem;border-width:3px}
+.bio h1{font-size:2.25rem}
+.bio p{font-size:.9rem;margin:.35rem 0 1.25rem}
+.bio .btn{margin-top:.85rem;width:100%;justify-content:space-between;flex-wrap:nowrap;line-height:1.4;text-align:left;gap:.7rem}
+.bio .secondary{border:1px solid var(--leaf);background:white}
+@media(max-width:760px){
+ .training h1{font-size:clamp(2rem,9vw,3.35rem)}
+ .feature{grid-template-areas:"intro" "action" "preview";row-gap:1.2rem}
+ .everyday .wrap{grid-template-columns:1fr;gap:1.6rem}
+ .feature .schedule{font-size:.87rem}
+ .bio .btn{padding:.85rem 1.1rem;font-size:.95rem}
+}

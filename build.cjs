@@ -17,10 +17,25 @@ async function build() {
                       "favicon.svg", "park.svg", "social.svg", "hali.png"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
-  const pages = ["index.html", "confirm.html", ...["register", "thank-you", "program",
+  const pages = ["index.html", "confirm.html", ...["links", "register", "thank-you", "program",
     "enroll", "privacy", "terms", "members"].map(route => route + "/index.html")];
+  // Only these two reviewed video/caption pairs can enter the static export.
+  const media = process.env.PB_VIDEO_DIR;
+  const players = new Map();
+  if (media) {
+    for (const key of ["training", "plan"]) {
+      const files = [key + ".mp4", key + ".vtt"];
+      if (!files.some(file => fs.existsSync(path.join(media, file)))) continue;
+      for (const file of files) fs.copyFileSync(path.join(media, file), path.join(out, file));
+      const label = key === "training" ? "Free training preview" : "The Hard Moments Plan preview";
+      players.set(key, `<video controls playsinline preload="metadata" aria-label="${label}" src="/${key}.mp4">
+<track kind="captions" srclang="en" label="English" src="/${key}.vtt" default></video>`);
+    }
+  }
   for (const name of pages) {
-    const html = fs.readFileSync(path.join(__dirname, name), "utf8");
+    let html = fs.readFileSync(path.join(__dirname, name), "utf8");
+    html = html.replace(/<!-- preview:(training|plan) -->[\s\S]*?<!-- end-preview -->/g,
+      (still, key) => players.get(key) || still);
     const image = "https://parentbloom-site.pages.dev/social.svg";
     if (!html.includes(image)) throw Error("Missing social image in " + name);
     const dest = path.join(out, name);
