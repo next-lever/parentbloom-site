@@ -34,7 +34,7 @@ const available = {
   contact: active && valid("contact"),
   zoom: ready && config.webinarPacific && valid("calendar") && valid("zoom"),
   calendar: ready && config.webinarPacific && valid("calendar"),
-  full: sales, monthly: sales, refunds: active && valid("refunds")
+  full: sales, monthly: sales && config.installmentCapVerified === true, refunds: active && valid("refunds")
 };
 if (config.webinarPacific && !placeholder.test(config.webinarPacific)) {
   document.querySelectorAll("[data-time]").forEach(el => el.textContent = config.webinarPacific);
@@ -103,11 +103,11 @@ if (returning && choices.has(interest) && !available[interest]) {
 } else if (returning && via === "zoom" && available.zoom) {
   find("kind").textContent = "Webinar registration";
   find("heading").textContent = "Check your inbox.";
-  find("message").textContent = "After you register, Zoom sends your personal join link. Keep it handy for the live session.";
+  find("message").textContent = "Keep your class invitation handy. Please keep the link private.";
   find("detail").textContent = "Save the time";
   find("explain").textContent = "The replay opens within 24 hours and stays available for seven days.";
   find("schedule").hidden = false;
-} else if (returning && ["full", "monthly"].includes(via) && sales) {
+} else if (returning && ["full", "monthly"].includes(via) && available[via]) {
   find("kind").textContent = choices.get(via);
   find("heading").textContent = "Check your payment receipt.";
   find("message").textContent = "After payment succeeds, Stripe sends your receipt. Keep it for your records.";
@@ -155,7 +155,7 @@ if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).s
     if (sales) {
       document.querySelectorAll('a[data-link="full"],a[data-link="monthly"]').forEach(link => {
         link.addEventListener("click", () => {
-          if (enabled) fbq("track", config.checkoutEvent);
+          if (enabled && available[link.dataset.link]) fbq("track", config.checkoutEvent);
         });
       });
     }
