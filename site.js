@@ -125,7 +125,7 @@ if (returning && choices.has(interest) && !available[interest]) {
   find("heading").textContent = "Check your payment receipt.";
   find("message").textContent = "After payment succeeds, Stripe sends your receipt. Keep it for your records.";
   find("detail").textContent = "Weekly coaching";
-  find("explain").textContent = "Classes meet on Tuesdays at 7:00 PM Pacific. Check your enrollment email for access details.";
+  find("explain").textContent = "Classes meet on Tuesdays at 7:00 PM Pacific. Open the private link in your welcome email for your weekly guides.";
 }
 
 // Consent lasts for this page. Never forward arbitrary query strings or personal URLs.

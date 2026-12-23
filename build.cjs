@@ -12,12 +12,13 @@ async function build() {
       origin.pathname !== "/" || origin.search || origin.hash) throw Error("Expected HTTPS site origin");
   if (fs.existsSync(out) && fs.readdirSync(out).length) throw Error("Use an empty export directory");
   fs.mkdirSync(out, {recursive: true});
-  for (const name of ["_headers", "_redirects", "styles.css", "config.js", "site.js",
+  fs.mkdirSync(path.join(out, "members"), {recursive:true});
+  for (const name of ["members/portal.js", "members/portal.css", "_headers", "_redirects", "styles.css", "config.js", "site.js",
                       "favicon.svg", "park.svg", "social.svg"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
   const pages = ["index.html", "confirm.html", ...["register", "thank-you", "program",
-    "enroll", "privacy", "terms"].map(route => route + "/index.html")];
+    "enroll", "privacy", "terms", "members"].map(route => route + "/index.html")];
   for (const name of pages) {
     const html = fs.readFileSync(path.join(__dirname, name), "utf8");
     const image = "https://parentbloom-site.pages.dev/social.svg";
