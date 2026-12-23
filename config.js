@@ -8,6 +8,9 @@ window.PARENTBLOOM = Object.freeze({
   full: "",           // Stripe Payment Link, $997 once
   monthly: "",        // Stripe Payment Link, 3 x $400 monthly
   pixelId: "",
+  pageEvent: "PageView",
+  leadEvent: "Lead",
+  checkoutEvent: "InitiateCheckout",
   contact: "",
   emailConsent: "",
   unsubscribe: "",

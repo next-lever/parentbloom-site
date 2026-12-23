@@ -58,3 +58,8 @@ h1{font-size:clamp(2.2rem,10vw,4rem)}
 .policy ul{padding-left:1.3em}
 footer .wrap{gap:1rem}
 footer a{font-weight:500}
+
+#saved:empty{display:none}
+#forget{background:var(--paper);font:inherit}
+#enrollment .btn{margin-block:.5rem}
+@media(max-width:420px){aside .btn{padding:.9rem 1rem;font-size:.9rem}}

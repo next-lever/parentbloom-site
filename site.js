@@ -1,31 +1,46 @@
 "use strict";
 const config = window.PARENTBLOOM;
 const active = config.SEND_ENABLED === true;
-function valid(key, host) {
+const placeholder = /test|demo|sample|example|placeholder|replace|your[_-]|sandbox|dummy|changeme|insert|todo|tbd|x{5}|123456789|987654321/i;
+
+function valid(key) {
   try {
-    const url = new URL(config[key]);
-    return url.protocol === "https:" && !url.username && !url.password &&
-      (!host || host.test(url.hostname));
+    const value = config[key];
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password ||
+        /[\s<>\\{}]/.test(value) || placeholder.test(decodeURIComponent(value))) return false;
+    if (key === "zoom") {
+      return /^(?:[a-z0-9-]+\.)*zoom\.(us|com)$/.test(url.host) &&
+        /^\/(?:webinar|meeting)\/register\/[A-Za-z0-9_-]{12,}\/?$/.test(url.pathname) &&
+        !url.search && (!url.hash || url.hash === "#/registration");
+    }
+    if (key === "full" || key === "monthly") {
+      return url.host === "buy.stripe.com" && !url.hash && !url.search &&
+        /^\/[A-Za-z0-9]{14,64}\/?$/.test(url.pathname) && new Set(url.pathname).size > 5;
+    }
+    return true;
   } catch { return false; }
 }
+
 const resources = {
   contact: "Contact", emailConsent: "Email consent", unsubscribe: "Unsubscribe",
   guidelines: "Group guidelines", refunds: "Refunds"
 };
-const ready = active && ["contact","emailConsent","unsubscribe"].every(k => valid(k));
+const ready = active && ["contact", "emailConsent", "unsubscribe"].every(valid);
 const sales = ready && config.cohortStart && valid("refunds") && valid("guidelines") &&
-  ["full","monthly"].every(k => valid(k, /^buy\.stripe\.com$/)) && config.full !== config.monthly;
+  valid("full") && valid("monthly") &&
+  new URL(config.full).pathname.replace(/\/$/, "") !== new URL(config.monthly).pathname.replace(/\/$/, "");
 const available = {
   contact: active && valid("contact"),
-  zoom: ready && config.webinarPacific && valid("calendar") && valid("zoom", /(^|\.)zoom\.(us|com)$/),
+  zoom: ready && config.webinarPacific && valid("calendar") && valid("zoom"),
   calendar: ready && config.webinarPacific && valid("calendar"),
   full: sales, monthly: sales, refunds: active && valid("refunds")
 };
-if (config.webinarPacific) {
+if (config.webinarPacific && !placeholder.test(config.webinarPacific)) {
   document.querySelectorAll("[data-time]").forEach(el => el.textContent = config.webinarPacific);
 }
 const start = document.querySelector("#start");
-if (start && config.cohortStart) start.textContent = config.cohortStart;
+if (start && config.cohortStart && !placeholder.test(config.cohortStart)) start.textContent = config.cohortStart;
 document.querySelectorAll("[data-link]").forEach(link => {
   const key = link.dataset.link;
   if (available[key]) {
@@ -41,17 +56,82 @@ if (active) for (const [key,label] of Object.entries(resources)) {
   link.textContent = label;
   document.querySelector("#resources").append(link);
 }
-// Consent lasts for this document only. Never infer a conversion from a page visit.
-if (ready && /^\d{5,20}$/.test(config.pixelId) && !navigator.globalPrivacyControl &&
-    navigator.doNotTrack !== "1" && !location.search && !location.hash) {
-  const button = document.querySelector("#tracking");
+
+const find = id => document.getElementById(id);
+const returning = Boolean(find("heading"));
+const query = new URLSearchParams(location.search);
+const interest = query.get("interest");
+const via = query.get("via");
+const choices = new Map([
+  ["zoom", "Free live webinar"],
+  ["full", "The Hard Moments Plan · Pay in full"],
+  ["monthly", "The Hard Moments Plan · Monthly payments"]
+]);
+
+function showChoice(key) {
+  const webinar = key === "zoom";
+  const storageKey = webinar ? "pb.webinar" : "pb.program";
+  find("kind").textContent = choices.get(key);
+  find("heading").textContent = "Your choice";
+  find("message").textContent = webinar
+    ? "Come back to the webinar page when registration opens. No seat has been reserved."
+    : "Return to the program page when enrollment opens. You haven’t enrolled or been charged.";
+  find("back").href = webinar ? "/register/" : "/program/#enrollment";
+  find("back").textContent = webinar ? "Back to the webinar →" : "Back to the program →";
+  find("detail").textContent = "On this device only";
+  find("explain").textContent = "No contact details were collected. You won’t receive emails or reminders.";
+  try {
+    localStorage.setItem(storageKey, key);
+    find("heading").textContent = "Your choice is saved.";
+    find("forget").hidden = false;
+    find("forget").onclick = () => {
+      try {
+        if (localStorage.getItem(storageKey) === key) localStorage.removeItem(storageKey);
+        history.replaceState(null, "", location.pathname);
+        find("heading").textContent = "Your next steps";
+        find("saved").textContent = "This choice was removed.";
+        find("forget").hidden = true;
+      } catch { find("saved").textContent = "Clear this site’s data in your browser to remove your choice."; }
+    };
+  } catch {
+    find("saved").textContent = "Saving is unavailable in this browser. Bookmark the page instead.";
+  }
+}
+
+if (returning && choices.has(interest) && !available[interest]) {
+  showChoice(interest);
+} else if (returning && via === "zoom" && available.zoom) {
+  find("kind").textContent = "Webinar registration";
+  find("heading").textContent = "Check your inbox.";
+  find("message").textContent = "After you register, Zoom sends your personal join link. Keep it handy for the live session.";
+  find("detail").textContent = "Save the time";
+  find("explain").textContent = "The replay opens within 24 hours and stays available for seven days.";
+  find("schedule").hidden = false;
+} else if (returning && ["full", "monthly"].includes(via) && sales) {
+  find("kind").textContent = choices.get(via);
+  find("heading").textContent = "Check your payment receipt.";
+  find("message").textContent = "After payment succeeds, Stripe sends your receipt. Keep it for your records.";
+  find("detail").textContent = "Weekly coaching";
+  find("explain").textContent = "Classes meet on Tuesdays at 7:00 PM Pacific. Check your enrollment email for access details.";
+}
+
+// Consent lasts for this page. Never forward arbitrary query strings or personal URLs.
+const safeLocation = (!location.search || (returning && /^\?via=(zoom|monthly|full)$/.test(location.search))) &&
+  (!location.hash || location.hash === "#enrollment");
+const pixel = config.pixelId;
+if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).size > 3 &&
+    !placeholder.test(pixel) && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+  const button = find("tracking");
   button.hidden = false;
+  let enabled = false;
   button.onclick = () => {
-    if (window.fbq) {
-      window.fbq("consent","revoke");
+    if (enabled) {
+      enabled = false;
+      window.fbq("consent", "revoke");
       button.hidden = true;
       return;
     }
+    enabled = true;
     const fbq = window.fbq = function(...args) {
       if (fbq.callMethod) fbq.callMethod(...args);
       else fbq.queue.push(args);
@@ -60,9 +140,25 @@ if (ready && /^\d{5,20}$/.test(config.pixelId) && !navigator.globalPrivacyContro
     fbq.loaded = true;
     fbq.version = "2.0";
     window._fbq = fbq;
-    fbq("set","autoConfig",false,config.pixelId);
-    fbq("init",config.pixelId);
-    fbq("track","PageView");
+    fbq("set", "autoConfig", false, pixel);
+    fbq("init", pixel);
+    fbq("track", config.pageEvent);
+    if (returning && via === "zoom" && available.zoom) {
+      try {
+        const key = "pb.lead." + config.webinarPacific;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          fbq("track", config.leadEvent);
+        }
+      } catch { /* No conversion without deduplication. */ }
+    }
+    if (sales) {
+      document.querySelectorAll('a[data-link="full"],a[data-link="monthly"]').forEach(link => {
+        link.addEventListener("click", () => {
+          if (enabled) fbq("track", config.checkoutEvent);
+        });
+      });
+    }
     const script = document.createElement("script");
     script.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.append(script);
