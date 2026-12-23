@@ -63,3 +63,8 @@ footer a{font-weight:500}
 #forget{background:var(--paper);font:inherit}
 #enrollment .btn{margin-block:.5rem}
 @media(max-width:420px){aside .btn{padding:.9rem 1rem;font-size:.9rem}}
+#capture{border-top:1px solid var(--leaf);padding-block:1.5rem}
+#capture label{display:block;margin-block:.75rem}
+#capture input[type=email]{font:inherit;color:inherit;width:100%;padding:.55rem;border:1px solid var(--leaf);border-radius:.5rem}
+#capture input[type=checkbox]{accent-color:var(--leaf);width:1.1rem;height:1.1rem}
+#capture button{font:inherit;font-weight:700;cursor:pointer}

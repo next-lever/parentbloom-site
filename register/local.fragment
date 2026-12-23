@@ -1,0 +1,14 @@
+<div id="capture">
+  <h3>Try registration locally</h3>
+  <p>Use a test address ending in @example.invalid. This rehearsal won’t reserve a seat or send email.</p>
+  <form method="post" autocomplete="off">
+    <label for="address">Test email</label>
+    <input id="address" type="email" required maxlength="100" pattern="[a-zA-Z0-9._+\-]+@example\.invalid" aria-describedby="sample">
+    <small id="sample">Try demo@example.invalid</small>
+    <label><input type="checkbox" id="permission" required> I agree to receive class details and replay access by email.</label>
+    <label><input type="checkbox" id="recording" required> I consent to the class being recorded for replay and educational use.</label>
+    <button class="btn" type="submit">Test registration</button>
+  </form>
+  <p role="status" tabindex="-1"></p>
+</div>
+<script src="/register/local.js" defer></script>
