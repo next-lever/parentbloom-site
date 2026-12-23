@@ -5,6 +5,8 @@ const sharp = require("sharp");
 
 async function build() {
   const out = path.resolve(process.argv[2] || "dist");
+  const settings = fs.readFileSync(path.join(__dirname, "config.js"), "utf8");
+  if (!/SEND_ENABLED:\s*false,/.test(settings)) throw Error("Review export requires sending disabled");
   const origin = new URL(process.env.SITE_ORIGIN || process.env.CF_PAGES_URL ||
     (process.env.VERCEL_URL && "https://" + process.env.VERCEL_URL) ||
     "https://parentbloom-site.pages.dev");
@@ -13,11 +15,14 @@ async function build() {
   if (fs.existsSync(out) && fs.readdirSync(out).length) throw Error("Use an empty export directory");
   fs.mkdirSync(out, {recursive: true});
   fs.mkdirSync(path.join(out, "members"), {recursive:true});
-  for (const name of ["members/portal.js", "members/portal.css", "_headers", "_redirects", "styles.css", "config.js", "site.js",
+  for (const name of ["members/review.json", "members/portal.js", "members/portal.css", "_headers", "_redirects", "styles.css", "config.js", "site.js",
                       "favicon.svg", "park.svg", "social.svg", "hali.png"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
-  const pages = ["index.html", "confirm.html", ...["links", "register", "thank-you", "program",
+  // Review builds have no live providers, even when opened with a return URL.
+  fs.writeFileSync(path.join(out, "config.js"),
+    "window.PARENTBLOOM = Object.freeze({SEND_ENABLED:false, installmentCapVerified:false, pixelId:'', zoom:'', full:'', monthly:''});");
+  const pages = ["index.html", "confirm.html", ...["preview", "confirmation", "replay", "links", "register", "thank-you", "program",
     "enroll", "privacy", "terms", "members"].map(route => route + "/index.html")];
   // Only these two reviewed video/caption pairs can enter the static export.
   const media = process.env.PB_VIDEO_DIR;
@@ -34,6 +39,13 @@ async function build() {
   }
   for (const name of pages) {
     let html = fs.readFileSync(path.join(__dirname, name), "utf8");
+    if (!name.startsWith("members/") && !name.startsWith("preview/")) {
+      html = html.replace('<main id="main">', '<main id="main"><div class="webinar-bar">Review only · No emails or charges &nbsp; <a href="/preview/">All pages →</a></div>');
+    }
+    if (name === "thank-you/index.html") {
+      html = html.replace(/<p class="lead" id="message">.*?<\/p>/,
+        '<p class="lead" id="message">This is a walkthrough. No registration or purchase was made.</p>');
+    }
     html = html.replace(/<!-- preview:(training|plan) -->[\s\S]*?<!-- end-preview -->/g,
       (still, key) => players.get(key) || still);
     const image = "https://parentbloom-site.pages.dev/social.svg";

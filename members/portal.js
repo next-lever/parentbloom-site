@@ -5,6 +5,9 @@
   const options = {method:"POST",cache:"no-store",redirect:"error",credentials:"same-origin"};
   let ticket = location.hash.slice(1);
   history.replaceState(null,"","/members/");
+  // Review links decrypt a read-only snapshot locally, never a paid session.
+  const review = ticket.startsWith("review=");
+  let snapshot;
   let current = 1;
   let generation = 0;
   function clear() {
@@ -22,11 +25,18 @@
   async function openWeek(week, focus=true) {
     const attempt = ++generation;
     try {
-      const response = await fetch("/api/member/guide", {...options,method:"GET",headers:{"X-Week":String(week)}});
-      if (attempt !== generation) return;
-      if (response.status === 401) return locked("Open your private welcome link to sign in. If it has expired, contact the program team.");
-      if (!response.ok) throw Error();
-      const {guide:g,weeks} = await response.json();
+      let g, weeks;
+      if (review) {
+        if (!snapshot) return locked("Reopen your review link.");
+        g = snapshot[week - 1];
+        weeks = snapshot.map(item => item.title);
+      } else {
+        const response = await fetch("/api/member/guide", {...options,method:"GET",headers:{"X-Week":String(week)}});
+        if (attempt !== generation) return;
+        if (response.status === 401) return locked("Open your private welcome link to sign in. If it has expired, contact the program team.");
+        if (!response.ok) throw Error();
+        ({guide:g,weeks} = await response.json());
+      }
       if (attempt !== generation) return;
       if (g.week !== week || weeks.length !== 12) throw Error();
       current = week;
@@ -51,6 +61,10 @@
   el("print").onclick = () => window.print();
   el("logout").onclick = async () => {
     clear();
+    if (review) {
+      snapshot = null;
+      return locked("Review closed. Reopen the private review link to return.");
+    }
     try {
       const response = await fetch("/api/member/logout", options);
       if (response.status !== 204) throw Error();
@@ -62,6 +76,28 @@
   window.addEventListener("pagehide", clear);
   window.addEventListener("pageshow", e => { if (e.persisted) openWeek(current,false); });
   async function start() {
+    if (review) {
+      try {
+        const raw = ticket.slice(7);
+        ticket = "";
+        if (!/^[a-f0-9]{64}$/.test(raw)) throw Error();
+        const bytes = Uint8Array.from(raw.match(/../g), pair => parseInt(pair,16));
+        const key = await crypto.subtle.importKey("raw",bytes,"AES-GCM",false,["decrypt"]);
+        const response = await fetch("/members/review.json",{cache:"no-store",credentials:"omit",redirect:"error"});
+        if (!response.ok) throw Error();
+        const encoded = await response.json();
+        const decode = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+        const data = await crypto.subtle.decrypt({name:"AES-GCM",iv:decode(encoded.iv)},key,decode(encoded.data));
+        snapshot = JSON.parse(new TextDecoder().decode(data));
+        if (snapshot.length !== 12) throw Error();
+        document.querySelector(".label").textContent = "Private review · 12 weeks";
+        el("logout").textContent = "Close review";
+        return openWeek(1,false);
+      } catch {
+        snapshot = null;
+        return locked("Review unavailable. Open the latest private review link.");
+      }
+    }
     if (ticket) {
       try {
         if (!/^access=[0-9a-f-]{36}\.[0-9a-f]{64}$/.test(ticket)) throw Error();
