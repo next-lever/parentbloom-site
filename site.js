@@ -9,6 +9,7 @@ function valid(key) {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password ||
         /[\s<>\\{}]/.test(value) || placeholder.test(decodeURIComponent(value))) return false;
+    if (key === "calendar") return url.pathname === "/webinar.ics" && !url.search && !url.hash;
     if (key === "zoom") {
       return /^(?:[a-z0-9-]+\.)*zoom\.(us|com)$/.test(url.host) &&
         /^\/(?:webinar|meeting)\/register\/[A-Za-z0-9_-]{12,}\/?$/.test(url.pathname) &&
