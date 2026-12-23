@@ -68,3 +68,28 @@ footer a{font-weight:500}
 #capture input[type=email]{font:inherit;color:inherit;width:100%;padding:.55rem;border:1px solid var(--leaf);border-radius:.5rem}
 #capture input[type=checkbox]{accent-color:var(--leaf);width:1.1rem;height:1.1rem}
 #capture button{font:inherit;font-weight:700;cursor:pointer}
+.jumps{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;padding:1rem 1.25rem;border-radius:1rem;background:var(--mint)}
+.jumps a,footer a,nav a{display:inline-flex;align-items:center;min-height:44px}
+.policy h2[id]{scroll-margin-top:1.5rem}
+#enrollment .tag{margin-bottom:.6rem}
+#enrollment strong{font-size:1.15rem;line-height:1.4}
+#enrollment hr{margin:1.2rem 0;padding:0}
+#enrollment .note,.webinar aside .note{line-height:1.55}
+aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
+@media(max-width:760px){
+  header.wrap{padding-block:1rem;gap:.7rem}
+  .hero{padding-block:2rem;gap:1.35rem}
+  .tag{margin-bottom:.85rem}
+  .lead{font-size:1.05rem;line-height:1.55;margin-block:1rem}
+  .hero h1,.policy h1{font-size:clamp(2.1rem,9.5vw,3.5rem)}
+  .policy{padding-block:2rem}
+  .webinar-bar{font-size:.83rem}
+  .hero aside{padding:1.25rem;border-radius:1.35rem}
+  aside h2{font-size:1.6rem;line-height:1.2}
+  .btn{justify-content:center;text-align:center;width:100%;min-height:48px;line-height:1.4}
+  .steps{gap:1.25rem;margin-top:1.5rem}
+  .steps p{margin-bottom:0}
+  footer .wrap{gap:.55rem 1rem}
+  footer span:empty{display:none}
+}
+@media(max-width:380px){nav{gap:.65rem}.small{padding-inline:.85rem}}

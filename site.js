@@ -68,6 +68,16 @@ const choices = new Map([
   ["monthly", "The Hard Moments Plan · Monthly payments"]
 ]);
 
+// A returning visitor can find or remove a device-only choice.
+for (const link of document.querySelectorAll('a[href^="/thank-you/?interest="]')) {
+  const key = new URL(link.href).searchParams.get("interest");
+  if (!choices.has(key) || available[key]) continue;
+  try {
+    const stored = localStorage.getItem(key === "zoom" ? "pb.webinar" : "pb.program");
+    if (stored === key) link.textContent = key === "zoom" ? "View saved webinar →" : "View saved choice →";
+  } catch { /* The confirmation page explains unavailable storage. */ }
+}
+
 function showChoice(key) {
   const webinar = key === "zoom";
   const storageKey = webinar ? "pb.webinar" : "pb.program";
@@ -82,7 +92,7 @@ function showChoice(key) {
   find("explain").textContent = "No contact details were collected. You won’t receive emails or reminders.";
   try {
     localStorage.setItem(storageKey, key);
-    find("heading").textContent = "Your choice is saved.";
+    find("heading").textContent = webinar ? "Webinar saved on this device." : "Payment choice saved on this device.";
     find("forget").hidden = false;
     find("forget").onclick = () => {
       try {
@@ -90,6 +100,8 @@ function showChoice(key) {
         history.replaceState(null, "", location.pathname);
         find("heading").textContent = "Your next steps";
         find("saved").textContent = "This choice was removed.";
+        find("detail").textContent = "On this device only";
+        find("message").textContent = webinar ? "Return to see the next class date." : "Return to compare payment options.";
         find("forget").hidden = true;
       } catch { find("saved").textContent = "Clear this site’s data in your browser to remove your choice."; }
     };
