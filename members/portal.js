@@ -4,8 +4,9 @@
   const pick = el("week");
   const options = {method:"POST",cache:"no-store",redirect:"error",credentials:"same-origin"};
   let ticket = location.hash.slice(1);
-  history.replaceState(null,"","/members/");
   // Review links decrypt a read-only snapshot locally, never a paid session.
+  const requestedWeek = Number(new URLSearchParams(location.search).get("week"));
+  history.replaceState(null,"","/members/");
   const review = ticket.startsWith("review=");
   let snapshot;
   let current = 1;
@@ -74,7 +75,7 @@
     }
   };
   window.addEventListener("pagehide", clear);
-  window.addEventListener("pageshow", e => { if (e.persisted) openWeek(current,false); });
+  window.addEventListener("pageshow", e => { if (e.persisted && (review || !document.body.hasAttribute("data-static-review"))) openWeek(current,false); });
   async function start() {
     if (review) {
       try {
@@ -92,11 +93,15 @@
         if (snapshot.length !== 12) throw Error();
         document.querySelector(".label").textContent = "Private review · 12 weeks";
         el("logout").textContent = "Close review";
-        return openWeek(1,false);
+        return openWeek(Number.isInteger(requestedWeek) && requestedWeek >= 1 && requestedWeek <= 12 ? requestedWeek : 1,false);
       } catch {
         snapshot = null;
         return locked("Review unavailable. Open the latest private review link.");
       }
+    }
+    if (document.body.hasAttribute("data-static-review")) {
+      ticket = "";
+      return locked("Open the private review link to see Weeks 1–12.");
     }
     if (ticket) {
       try {

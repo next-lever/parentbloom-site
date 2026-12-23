@@ -7,15 +7,13 @@ async function build() {
   const out = path.resolve(process.argv[2] || "dist");
   const settings = fs.readFileSync(path.join(__dirname, "config.js"), "utf8");
   if (!/SEND_ENABLED:\s*false,/.test(settings)) throw Error("Review export requires sending disabled");
-  const origin = new URL(process.env.SITE_ORIGIN || process.env.CF_PAGES_URL ||
-    (process.env.VERCEL_URL && "https://" + process.env.VERCEL_URL) ||
-    "https://parentbloom-site.pages.dev");
+  const origin = new URL(process.env.SITE_ORIGIN || "https://" + fs.readFileSync(path.join(__dirname, "CNAME"), "utf8").trim());
   if (origin.protocol !== "https:" || origin.username || origin.password ||
       origin.pathname !== "/" || origin.search || origin.hash) throw Error("Expected HTTPS site origin");
   if (fs.existsSync(out) && fs.readdirSync(out).length) throw Error("Use an empty export directory");
   fs.mkdirSync(out, {recursive: true});
   fs.mkdirSync(path.join(out, "members"), {recursive:true});
-  for (const name of ["members/review.json", "members/portal.js", "members/portal.css", "_headers", "_redirects", "styles.css", "config.js", "site.js",
+  for (const name of ["CNAME", "members/review.json", "members/portal.js", "members/portal.css", "styles.css", "config.js", "site.js",
                       "favicon.svg", "park.svg", "social.svg", "hali.png"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
@@ -39,6 +37,11 @@ async function build() {
   }
   for (const name of pages) {
     let html = fs.readFileSync(path.join(__dirname, name), "utf8");
+    if (name === "members/index.html") {
+      html = html.replace('<body>', '<body data-static-review>');
+    } else if (!html.includes('name="robots"')) {
+      html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow,noarchive"></head>');
+    }
     if (!name.startsWith("members/") && !name.startsWith("preview/")) {
       html = html.replace('<main id="main">', '<main id="main"><div class="webinar-bar">Review only · No emails or charges &nbsp; <a href="/preview/">All pages →</a></div>');
     }
