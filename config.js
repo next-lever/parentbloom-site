@@ -1,0 +1,1 @@
+window.PARENTBLOOM = Object.freeze({SEND_ENABLED:false, installmentCapVerified:false, pixelId:'', zoom:'', full:'', monthly:''});
