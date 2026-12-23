@@ -33,9 +33,37 @@
 <a href="/confirmation/">Confirmation</a><a href="/replay/">Replay</a>
 <a href="/program/">Program &amp; waitlist</a><a href="/waitlist-confirmation/">Waitlist confirmation</a>
 <a href="/program/#enrollment">Checkout preview</a><a href="/thank-you/">Onboarding</a></nav>
-<h2>Before the webinar</h2>
-<p>Start at the bio. Try the free training form, then review how the private invitation and reminders would work. The waitlist is a separate choice, with no automatic enrollment.</p>
-<h2>Live with Hali · 50 minutes</h2>
+<section class="work" id="inbox" data-review="dm">
+<p class="tag">01 · Instagram team</p>
+<h2>Handle a request</h2>
+<p>A Reel on @parentbloomcoaching points to the two links in the bio. When someone asks for a reply, the team checks what they requested.</p>
+<label for="request">Try a sample inbox message</label>
+<select id="request">
+<option value="training">Can I have the free class link?</option>
+<option value="list">How do I join the launch waitlist?</option>
+<option value="personal">Can you advise me about my child?</option>
+<option value="stop">STOP · No more messages</option>
+</select>
+<div class="sample" data-case="training"><b>Example AI suggestion · No AI connected</b><p>Thanks for asking! The free 50-minute Zoom training covers three steps for everyday transitions. The next date is still pending. You can preview the class at /register/.</p></div>
+<div class="sample" data-case="list" hidden><b>Example AI suggestion · No AI connected</b><p>Thanks for asking about The Hard Moments Plan. You can preview the waitlist at /program/#waitlist. Joining the list won’t enroll you or take payment.</p></div>
+<p class="sample" data-case="personal" hidden>Hold for Hali. Don’t ask for family details or provide individual advice. No suggested reply.</p>
+<p class="sample" data-case="stop" hidden>Stop here. No reply, public comment or follow-up. A person must record the opt-out in the real inbox and contact system.</p>
+<div class="decision">
+<label class="check"><input type="checkbox" autocomplete="off">I checked the request, privacy, wording and destination.</label>
+<button type="button" class="btn" data-advance disabled>Preview human handoff</button>
+<button type="button" data-hold>Hold for revision</button>
+</div>
+<p role="status"></p>
+<div class="handoff" hidden><p>A team member would edit the final wording and send it manually in Instagram. No message was sent.</p>
+<a href="/register/" data-case="training">Follow the training link →</a>
+<a href="/program/#waitlist" data-case="list" hidden>Follow the waitlist link →</a></div>
+</section>
+<section class="work" id="session">
+<p class="tag">02 · Webinar producer</p>
+<h2>Prepare one class at a time</h2>
+<p>Confirm the Pacific time, a new session ID and the matching Zoom event each week. The date, calendar hold and private invitation are pending. This review creates none of them.</p>
+<a href="/confirmation/#reminders">Rehearse confirmation and reminders →</a>
+<h2 id="live">Live with Hali · 50 minutes</h2>
 <ol class="run-sheet">
 <li><strong>00–09 min</strong> Open with the playground goodbye. Compare what the parent and child are trying to finish.</li>
 <li><strong>09–26 min</strong> Spot the change, preview it, then follow through and stay close.</li>
@@ -44,11 +72,47 @@
 <li><strong>41–48 min</strong> Introduce The Hard Moments Plan. The host would share the <a href="/program/#enrollment">checkout link in live chat</a>. Only device-local choices are available here.</li>
 <li><strong>48–50 min</strong> Close with one small routine to try.</li>
 </ol>
-<h2>After class</h2>
-<p>Preview the <a href="/replay/">seven-day replay</a>. A verified purchase would start <a href="/thank-you/">welcome and onboarding</a>. Use the separate private review link to see the 12 weekly guides. No account is created here.</p>
-<h2>From Q&amp;A to Instagram</h2>
-<p>Example question: What if my child asks for another turn? Hali can demonstrate one short preview and a walk to the gate. Use a coach-only clip with permission. Remove personal details and review captions before posting.</p>
-<details><summary>Review a sample DM reply</summary><p>Thanks for asking about the playground example. You can see the three steps in our <a href="/register/">free live training</a>. The next date is still pending.</p>
-<p><strong>Human approval required.</strong> Check the question, wording, date and link before sending any reply. Nothing here posts or messages anyone.</p></details></main>
+<p>Training video pending. Use the <a href="/register/">illustrated training preview</a> for now.</p>
+</section>
+<section class="work" id="outcomes" data-review="outcome">
+<p class="tag">03 · Enrollment team</p>
+<h2>What happens after the offer?</h2>
+<p>Choosing a plan never confirms a purchase. Try each example below. No payment, message or access grant is created.</p>
+<label for="outcome">Sample outcome</label>
+<select id="outcome">
+<option value="paid">Verified payment in full</option>
+<option value="cap">Installments · cap unverified</option>
+<option value="unpaid">Payment incomplete</option>
+<option value="marketing">Non-buyer · offers requested</option>
+<option value="service">Non-buyer · class email only</option>
+<option value="optout">Opted out</option>
+<option value="list">Launch waitlist only</option>
+</select>
+<div class="sample" aria-live="polite">
+<div data-case="paid"><b>Welcome after verification</b><p>One verified paid order would trigger a private welcome and stop replay offers. Repeat payment notifications must not issue duplicate access.</p><a href="/thank-you/#onboarding">Walk through the first week →</a></div>
+<div data-case="cap" hidden><b>Hold access</b><p>The three-charge cap still needs verification. Keep monthly checkout closed. A held order needs manual reconciliation before onboarding.</p></div>
+<div data-case="unpaid" hidden><b>Wait for payment verification</b><p>No welcome or member link. A return to the thank-you page is not proof of payment.</p></div>
+<div data-case="marketing" hidden><b>Replay and optional offers</b><p>For a non-buyer with separate permission, rehearse the replay note at release, a practice tip two days later and a final reminder on day six. Check for purchases and opt-outs before each.</p><a href="/replay/">Preview the replay page →</a></div>
+<div data-case="service" hidden><b>Class access only</b><p>Provide the promised seven-day replay without sales emails. The separate service-only delivery route is still pending.</p></div>
+<div data-case="optout" hidden><b>Suppress follow-up</b><p>No further reminders, pitches or DMs. Confirm suppression in each service before the next session.</p></div>
+<div data-case="list" hidden><b>Keep launch interest separate</b><p>Only the requested launch notice would be appropriate. No webinar registration, purchase or ongoing marketing permission.</p><a href="/waitlist-confirmation/">Preview the waitlist notice →</a></div>
+</div>
+</section>
+<section class="work" id="clips" data-review="clip">
+<p class="tag">04 · Hali and editor</p>
+<h2>Turn a question into next week’s Reel</h2>
+<label for="topic">Choose a general Q&amp;A theme</label>
+<select id="topic"><option value="slide">What comes after one more slide?</option><option value="shoes">What if shoes interrupt play?</option></select>
+<div class="sample" data-case="slide"><b>Clip idea · Video pending</b><p>Film Hali rolling a toy car down a book ramp. Compare “One more slide” with “One more slide, then we walk to the gate.”</p><p>Caption draft: Give the last turn a destination. Practice the playground goodbye in the free live training. Link in bio.</p></div>
+<div class="sample" data-case="shoes" hidden><b>Clip idea · Video pending</b><p>Show a toy car beside a pair of shoes. Pause for two seconds, then point to where the car can park.</p><p>Caption draft: “Park the car here, then shoes.” Try one small next step. Explore the free class through the link in bio.</p></div>
+<div class="decision">
+<label class="check"><input type="checkbox" autocomplete="off">Use only a general question. Exclude participant voices, faces, names, chat and meeting screens.</label>
+<label class="check"><input type="checkbox" autocomplete="off">Require Hali’s permission and human review of the final clip, captions and link before posting.</label>
+<button type="button" class="btn" data-advance disabled>Preview the Instagram handoff</button>
+<button type="button" data-hold>Hold the clip</button></div>
+<p role="status"></p>
+<div class="handoff" hidden><p>Next, a person would post the approved Reel to @parentbloomcoaching and check the bio link. Repeat with a fresh question after each class. No clip has been posted.</p>
+<a href="/links/">Follow the bio link →</a> · <a href="#inbox">Return to team DMs ↑</a></div>
+</section></main>
 <footer><div class="wrap"><strong>ParentBloom Coaching</strong><span>Educational coaching for parents of children ages 18 months–5 years</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span id="resources"></span><button id="tracking" hidden>Allow Meta Pixel</button></div></footer>
 </body></html>

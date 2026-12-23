@@ -244,3 +244,47 @@ for (const film of document.querySelectorAll(".film")) {
     if (document.hidden && timer) pause();
   });
 }
+
+// Illustrative decisions only. No requests, storage, inbox, scheduler or provider calls.
+for (const panel of document.querySelectorAll("[data-review]")) {
+  const choice = panel.querySelector("select");
+  const decision = panel.querySelector(".decision");
+  const handoff = panel.querySelector(".handoff");
+  const status = panel.querySelector('[role="status"]');
+  const advance = panel.querySelector("[data-advance]");
+  const checks = [...panel.querySelectorAll('input[type="checkbox"]')];
+  const eligible = () => panel.dataset.review === "clip" || ["training", "list"].includes(choice.value);
+  const checked = () => eligible() && checks.every(box => box.checked);
+
+  function reset() {
+    panel.querySelectorAll("[data-case]").forEach(item => {
+      item.hidden = item.dataset.case !== choice.value;
+    });
+    if (!decision) return;
+    decision.hidden = !eligible();
+    handoff.hidden = true;
+    status.textContent = "";
+    checks.forEach(box => box.checked = false);
+    advance.disabled = true;
+  }
+  choice.addEventListener("change", reset);
+  window.addEventListener("pageshow", reset);
+  reset();
+  if (!decision) continue;
+  for (const box of checks) {
+    box.addEventListener("change", () => {
+      handoff.hidden = true;
+      status.textContent = "";
+      advance.disabled = !checked();
+    });
+  }
+  advance.addEventListener("click", () => {
+    if (!checked()) return;
+    handoff.hidden = false;
+    status.textContent = "Review example only. Nothing was sent or published.";
+  });
+  panel.querySelector("[data-hold]").addEventListener("click", () => {
+    reset();
+    status.textContent = "Held for human review. Nothing leaves this page.";
+  });
+}

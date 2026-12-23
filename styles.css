@@ -199,3 +199,20 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
  .focused .brand svg{width:1.6rem}
  .profile h1{font-size:2rem}
 }
+
+/* Local operator walkthrough */
+.work{margin:2rem 0 0;padding:1.7rem 0 0;border-top:1px solid #162f2940;scroll-margin-top:1rem}
+.work .tag{margin-bottom:.6rem}
+.work .tag+h2{margin-top:0}
+.work label[for]{display:block;font-weight:700;margin:.9rem 0 .4rem}
+.work select{width:100%;font:inherit;font-size:1rem;min-height:48px;border:1px solid var(--leaf);border-radius:.75rem;color:var(--ink);padding:.55rem;background:white}
+.work .sample,.handoff,.timing{background:white;border-radius:1rem;padding:1.15rem;margin:1rem 0}
+.work .sample p:last-child,.timing p:last-child{margin-bottom:0}
+.work .handoff{background:var(--mint)}
+.work .handoff p{margin-top:0}
+.decision button{font:inherit;font-size:.91rem;font-weight:bold;min-height:46px;margin:.4rem .5rem .4rem 0}
+.decision button:disabled{cursor:default;background:var(--mint);box-shadow:none}
+.decision [data-hold]{background:transparent}
+.work [role=status]{font-weight:700;font-size:.9rem}
+.timing summary{line-height:1.45}
+@media(max-width:600px){.decision button{width:100%;margin-inline:0}}
