@@ -141,3 +141,61 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
  .feature .schedule{font-size:.87rem}
  .bio .btn{padding:.85rem 1.1rem;font-size:.95rem}
 }
+
+/* Two review paths */
+.focused.wrap{justify-content:space-between;gap:.65rem;padding-block:1rem}
+.focused .brand{font-size:clamp(1.18rem,5vw,1.6rem)}
+.review-nav{font-size:.85rem;display:flex;align-items:center;min-height:44px}
+.funnel .feature{padding-block:clamp(1.5rem,4vw,4rem);align-items:center}
+.funnel .feature .tag{font-size:.73rem;margin-bottom:.8rem}
+.feature .signup{border:1px solid #d9e4df;box-shadow:0 12px 36px #162f2909;padding:clamp(1.2rem,3vw,2.4rem)}
+.signup h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:0 0 .65rem}
+.signup>p{font-size:.88rem;margin:.25rem 0;line-height:1.55}
+.signup .session{font-weight:700;color:var(--leaf)}
+.practice-form{font-size:.92rem;line-height:1.5}
+.test-note{font-size:.8rem;background:var(--mint);padding:.6rem .8rem;border-radius:.6rem;margin:.9rem 0}
+.practice-form label[for]{font-weight:700}
+.practice-form input[type=email]{display:block;margin-top:.35rem;padding:.75rem;width:100%;font:inherit;font-size:1rem;border-radius:.65rem;border:1px solid #87a99f;background:var(--paper)}
+.practice-form input::placeholder{color:#49645d}
+.check{display:flex;gap:.6rem;padding:.8rem 0;align-items:start;cursor:pointer}
+.check input{flex:none;accent-color:var(--leaf);width:1.2rem;height:1.2rem;margin:.1rem 0}
+.practice-form button{font:inherit;font-weight:700;justify-content:center;width:100%;min-height:48px}
+.practice-form small{display:block;margin-top:.65rem}
+.signup .note{margin-top:.8rem}
+.learn{list-style:none;padding:0;margin:1rem 0 .6rem}
+.learn li{position:relative;padding-left:1.65rem;line-height:1.5;margin:.55rem 0}
+.learn li:before{content:"✓";position:absolute;left:0;font-weight:bold;color:var(--leaf)}
+.audience{font-size:.85rem;color:var(--leaf);margin:0}
+#enrollment{margin-top:1.6rem}
+.profile{display:flex;align-items:center;gap:1.1rem;text-align:left;margin:0 auto 1.35rem;justify-content:center}
+.profile .portrait{width:5.4rem;margin:0}
+.profile .eyebrow{font-size:.69rem;font-weight:bold;color:var(--leaf);text-transform:uppercase;letter-spacing:.08em}
+.profile p{margin:.25rem 0}
+.bio .btn small{display:block;font-size:.8rem;font-weight:500;margin-top:.16rem}
+.bio .btn>span:last-child{font-size:1.45rem}
+.bio .review-note{font-size:.8rem;color:var(--leaf);margin:1.15rem 0 0}
+.film{position:relative}
+.still{padding:4% 6% 12%;grid-template-columns:55% 45%}
+.still strong{font-size:6.1cqw}
+.still span{font-size:2.85cqw;letter-spacing:.055em}
+.play-tour{position:absolute;inset:0;width:100%;border:none;border-radius:inherit;background:transparent;padding:0}
+.play-tour:focus-visible{outline:3px solid var(--sun);outline-offset:-4px}
+.play-tour span{position:absolute;left:74%;top:43%;transform:translate(-50%,-50%);height:max(44px,14cqw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);box-shadow:0 0 0 1.5cqw #ffffff70,0 .3rem 1rem #162f2950;font-size:max(18px,5cqw)}
+.play-tour:hover span{background:#ffcb74}
+.tour-caption{pointer-events:none;position:absolute;bottom:0;inset-inline:0;padding:1.8cqw 4cqw;background:#091e19aa;text-align:center;font-size:max(11px,3.15cqw);line-height:1.4}
+.show-step .still{grid-template-columns:65% 35%}
+.show-step .still strong{font-size:4.45cqw;letter-spacing:-.02em;line-height:1.25}
+.show-step .play-tour span{left:79%}
+.run-sheet{list-style:none;padding:0}
+.run-sheet li{border-top:1px solid #162f2929;padding:.8rem 0}
+.run-sheet strong{display:block;color:var(--leaf)}
+@media(max-width:760px){
+ .feature.plan{grid-template-areas:"intro" "preview" "action"}
+ .funnel .feature .lead,.funnel .plan>div:first-child p:not(.tag){font-size:1rem;line-height:1.5}
+ .plan>div:first-child p:last-child{margin:.55rem 0 0}
+ .funnel .feature .signup p{font-size:.84rem}
+ .learn{font-size:.9rem}
+ .funnel .feature{row-gap:1rem}
+ .focused .brand svg{width:1.6rem}
+ .profile h1{font-size:2rem}
+}

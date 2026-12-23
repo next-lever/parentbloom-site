@@ -178,3 +178,69 @@ if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).s
     button.textContent = "Withdraw Meta consent";
   };
 }
+
+// Unnamed, read-only sample fields. Navigate locally without serializing any form data.
+for (const form of document.querySelectorAll(".practice-form")) {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    location.assign(form.getAttribute("action"));
+  });
+}
+
+// This illustrated walkthrough is replaced by native video at build time when media is supplied.
+for (const film of document.querySelectorAll(".film")) {
+  const button = film.querySelector(".play-tour");
+  if (!button) continue;
+  const frames = film.dataset.preview === "plan" ? [
+    ["Spot the change", "The last song is ending. Sit beside your child."],
+    ["Preview it", "“When the song ends, we turn it off and go to dinner.”"],
+    ["Stay close", "“You wanted more. I’ll walk with you.”"]
+  ] : [
+    ["Spot the change", "The climb slows down. Move closer to the slide."],
+    ["Preview it", "“One more slide, then we walk to the gate.”"],
+    ["Stay close", "“You wanted another turn. I’ll walk with you.”"]
+  ];
+  const label = film.querySelector(".still span");
+  const text = film.querySelector(".still strong");
+  const credit = film.querySelector(".still small");
+  const caption = film.querySelector(".tour-caption");
+  let index = -1;
+  let timer;
+  let paused = false;
+  text.setAttribute("aria-live", "polite");
+  function control(symbol, name) {
+    button.firstElementChild.textContent = symbol;
+    button.setAttribute("aria-label", name);
+    caption.textContent = name + " · Video pending";
+  }
+  function pause() {
+    clearTimeout(timer);
+    timer = null;
+    paused = true;
+    control("▶", "Resume preview");
+  }
+  function advance() {
+    if (index === frames.length - 1) {
+      timer = null;
+      control("↻", "Replay preview");
+      return;
+    }
+    index++;
+    label.textContent = (index + 1) + " / 3 · " + frames[index][0];
+    text.textContent = frames[index][1];
+    credit.hidden = true;
+    film.classList.add("show-step");
+    control("Ⅱ", "Pause preview");
+    timer = setTimeout(advance, 6000);
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (timer) return pause();
+    index = paused ? index - 1 : -1;
+    paused = false;
+    advance();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && timer) pause();
+  });
+}

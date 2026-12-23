@@ -20,7 +20,7 @@ async function build() {
   // Review builds have no live providers, even when opened with a return URL.
   fs.writeFileSync(path.join(out, "config.js"),
     "window.PARENTBLOOM = Object.freeze({SEND_ENABLED:false, installmentCapVerified:false, pixelId:'', zoom:'', full:'', monthly:''});");
-  const pages = ["index.html", "confirm.html", ...["preview", "confirmation", "replay", "links", "register", "thank-you", "program",
+  const pages = ["index.html", "confirm.html", ...["preview", "waitlist-confirmation", "confirmation", "replay", "links", "register", "thank-you", "program",
     "enroll", "privacy", "terms", "members"].map(route => route + "/index.html")];
   // Only these two reviewed video/caption pairs can enter the static export.
   const media = process.env.PB_VIDEO_DIR;
