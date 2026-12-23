@@ -14,7 +14,7 @@ async function build() {
   fs.mkdirSync(out, {recursive: true});
   fs.mkdirSync(path.join(out, "members"), {recursive:true});
   for (const name of ["members/portal.js", "members/portal.css", "_headers", "_redirects", "styles.css", "config.js", "site.js",
-                      "favicon.svg", "park.svg", "social.svg"]) {
+                      "favicon.svg", "park.svg", "social.svg", "hali.png"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
   const pages = ["index.html", "confirm.html", ...["register", "thank-you", "program",
