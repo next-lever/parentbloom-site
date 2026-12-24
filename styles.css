@@ -226,8 +226,8 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
 .illustrated p,.everyday p:not(.tag){margin:.65rem 0 0;line-height:1.55}
 .everyday .cue{border-left:.25rem solid var(--sun);padding:.7rem 1rem;background:var(--paper);border-radius:0 .8rem .8rem 0}
 .after-meet h3+p{margin-top:.45rem}
-.pending-review,footer .wrap.pending-review{font-size:.92rem;color:var(--ink);background:#fff4da;border-radius:.7rem;padding:.55rem .9rem;width:fit-content;max-width:89%;line-height:1.45}
-footer .wrap.pending-review{margin-top:1rem}
+.review-decision{font-size:.92rem;color:var(--ink);background:#fff4da;border-radius:.7rem;padding:.55rem .9rem;width:fit-content;max-width:89%;line-height:1.45}
+
 @media(max-width:1050px){#course .illustrated{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){
  .illustrated,#course .illustrated{grid-template-columns:1fr;gap:.85rem}
@@ -237,3 +237,11 @@ footer .wrap.pending-review{margin-top:1rem}
  .illustrated p{grid-column:1/-1}
  .everyday .wrap{gap:1.25rem}
 }
+
+/* Keep keyboard focus distinct on light and dark surfaces. */
+:focus-visible:not(.play-tour){outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px white}
+.skip:focus{top:.6rem;z-index:5;padding:.5rem}
+.practice-form .form-error{margin:0;color:#872e18;font-weight:700}
+.practice-form .form-error:not(:empty){margin-bottom:.8rem}
+.practice-form input[aria-invalid=true]{outline-color:#872e18}
+.practice-form small{font-size:.875rem}

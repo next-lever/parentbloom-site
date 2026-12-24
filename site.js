@@ -181,6 +181,20 @@ if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).s
 
 // Unnamed, read-only sample fields. Navigate locally without serializing any form data.
 for (const form of document.querySelectorAll(".practice-form")) {
+  const consent = form.querySelector("input[required]");
+  const error = form.querySelector(".form-error");
+  consent.addEventListener("invalid", event => {
+    event.preventDefault();
+    consent.setAttribute("aria-invalid", "true");
+    consent.setAttribute("aria-describedby", "form-info form-error");
+    error.textContent = "Check the box to preview confirmation. Nothing will be sent.";
+    consent.focus();
+  });
+  consent.addEventListener("change", () => {
+    error.textContent = "";
+    consent.removeAttribute("aria-invalid");
+    consent.setAttribute("aria-describedby", "form-info");
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     location.assign(form.getAttribute("action"));
