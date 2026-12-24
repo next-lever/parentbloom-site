@@ -345,7 +345,7 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
 
 .hero-photo span{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:112%;font-size:clamp(.85rem,3.9vw,1.25rem);padding:.36rem .8rem;text-align:center}
 .bio .portrait{object-position:center 15%}
-.moments>p{margin-bottom:.35rem}
+.moments>p{margin-bottom:.35rem;max-width:64ch;text-wrap:balance}
 .scenario-label{display:block;color:var(--leaf);font-size:.86rem;margin-bottom:1.6rem}
 .skill span{color:var(--leaf);font-weight:700}
 @media(max-width:760px){
