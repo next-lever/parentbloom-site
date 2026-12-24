@@ -298,13 +298,14 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
 .bio .btn>span:last-child{font-size:1.1rem}
 /* Photo poster and accessible, silent teaching preview */
 .reel .still{padding:0;display:block;position:relative;text-align:left;isolation:isolate}
-.reel .still img{position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;object-position:50% 15%;z-index:-2}
-.reel .still:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0 42%,transparent 70%);z-index:-1}
+ .reel .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.reel:not(.show-step) .still>div{visibility:hidden}
+.reel.show-step .still:before{content:"";position:absolute;inset:0;z-index:-1}
 .reel .still>div{position:absolute;left:5%;top:43%;width:36%;transform:translateY(-50%);line-height:1.2}
 .reel .still strong{font-size:5.6cqw;margin:2cqw 0}
 .reel .still span{font-size:2.6cqw}
 .reel .still small{font-size:3.3cqw}
-.reel .play-tour span{left:50%;top:45%;height:clamp(44px,14cqw,76px);font-size:clamp(1rem,5cqw,1.7rem)}
+.reel .play-tour span{left:50%;top:50%;height:clamp(44px,14cqw,76px);font-size:clamp(1rem,5cqw,1.7rem)}
 .reel .tour-caption{font-size:clamp(.72rem,3.5cqw,1rem);background:#091e19d9}
 .reel.show-step .still>div{width:62%}
 .reel.show-step .still:before{background:linear-gradient(90deg,var(--ink) 0 62%,#162f2970)}
@@ -334,6 +335,10 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
 
 .pitch{container-type:inline-size}
 .pitch h1{font-size:clamp(1.32rem,7.55cqw,3.1rem);line-height:1.13}
-.reel:not(.show-step) .still strong{font-size:5.2cqw;text-wrap:balance}
+
 .reel .still span{font-size:clamp(.6rem,2.7cqw,.9rem)}
 .reel .still small{font-size:clamp(.69rem,3.3cqw,1rem)}
+
+.reel .tour-caption{padding:1.7cqw 1cqw;font-size:clamp(.69rem,3.65cqw,1rem);background:#102922e6}
+.reel.show-step .play-tour span{top:43%}
+.bio .portrait,.meet .portrait,.cover-photo{object-position:50% 50%}
