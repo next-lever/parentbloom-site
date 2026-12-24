@@ -272,7 +272,7 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
 .pitch .reel{max-width:24rem}
 .facts,.credentials{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1.7rem}
 .facts{background:var(--mint);padding:1rem 4%;color:var(--ink);font-size:.9rem;font-weight:700}
-.facts span::before{content:'✦';margin-right:.5rem;color:var(--leaf)}
+.facts span::before{content:'+';font-weight:700;margin-right:.5rem;color:var(--leaf)}
 .credentials{justify-content:start;gap:.5rem}
 .credentials span{background:var(--mint);padding:.4rem .85rem;border-radius:2rem;font-size:.84rem}
 .moments,.invite,.story{text-align:center}
@@ -352,5 +352,5 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
  .pitch h1{font-size:clamp(1.25rem,7cqw,2rem)}
  .hero-photo span{max-width:120%;padding-inline:.55rem}
  footer .review-pill{font-size:.74rem;padding:.25rem .7rem}
- .bio h1+p{font-size:clamp(.8rem,3.75vw,.95rem)}
+ .bio h1+p{text-wrap:balance;font-size:clamp(.8rem,3.75vw,.95rem)}
 }
