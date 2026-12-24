@@ -42,9 +42,6 @@ async function build() {
     } else if (!html.includes('name="robots"')) {
       html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow,noarchive"></head>');
     }
-    if (!name.startsWith("members/") && !name.startsWith("preview/")) {
-      html = html.replace('<main id="main">', '<main id="main"><div class="webinar-bar review-bar"><span>Review only · No emails or charges &nbsp; </span><a href="/preview/" aria-label="Review only · No emails or charges · All pages"><span>All pages →</span><span class="review-badge">Review only</span></a></div>');
-    }
     if (name === "thank-you/index.html") {
       html = html.replace(/<p class="lead" id="message">.*?<\/p>/,
         '<p class="lead" id="message">This is a walkthrough. No registration or purchase was made.</p>');
