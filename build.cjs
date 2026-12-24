@@ -43,7 +43,7 @@ async function build() {
       html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow,noarchive"></head>');
     }
     if (!name.startsWith("members/") && !name.startsWith("preview/")) {
-      html = html.replace('<main id="main">', '<main id="main"><div class="webinar-bar">Review only · No emails or charges &nbsp; <a href="/preview/">All pages →</a></div>');
+      html = html.replace('<main id="main">', '<main id="main"><div class="webinar-bar review-bar"><span>Review only · No emails or charges &nbsp; </span><a href="/preview/" aria-label="Review only · No emails or charges · All pages"><span>All pages →</span><span class="review-badge">Review only</span></a></div>');
     }
     if (name === "thank-you/index.html") {
       html = html.replace(/<p class="lead" id="message">.*?<\/p>/,

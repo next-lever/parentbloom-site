@@ -245,3 +245,12 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
 .practice-form .form-error:not(:empty){margin-bottom:.8rem}
 .practice-form input[aria-invalid=true]{outline-color:#872e18}
 .practice-form small{font-size:.875rem}
+
+.review-badge{display:none}
+@media(max-width:768px){
+ .review-bar{background:none;padding:.5rem 5.5% 0;text-align:right}
+ .review-bar>span,.review-bar a span:first-child{display:none}
+ .review-bar a{display:inline-block;border-radius:2rem;background:var(--ink);color:white;text-decoration:none}
+ .review-badge{display:block;padding:.25rem .75rem;font-size:.78rem;line-height:1.4}
+ .review-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.4rem;background:var(--sun);border-radius:50%}
+}
