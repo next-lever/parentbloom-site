@@ -216,3 +216,24 @@ aside p:last-child,.webinar .lead:last-child{margin-bottom:0}
 .work [role=status]{font-weight:700;font-size:.9rem}
 .timing summary{line-height:1.45}
 @media(max-width:600px){.decision button{width:100%;margin-inline:0}}
+
+/* Illustrated practice sequence */
+.illustrated{gap:1rem;grid-template-columns:repeat(3,1fr)}
+#course .illustrated{grid-template-columns:repeat(4,1fr)}
+.illustrated article{background:#fff;border:0;border-radius:1.35rem;padding:1.35rem}
+.step-art{display:block;width:5rem;margin:0 0 1rem;background:var(--paper);border-radius:50% 50% 20% 20%;padding:.4rem}
+.illustrated h3{margin:.4rem 0;text-wrap:balance}
+.illustrated p,.everyday p:not(.tag){margin:.65rem 0 0;line-height:1.55}
+.everyday .cue{border-left:.25rem solid var(--sun);padding:.7rem 1rem;background:var(--paper);border-radius:0 .8rem .8rem 0}
+.after-meet h3+p{margin-top:.45rem}
+.pending-review,footer .wrap.pending-review{font-size:.92rem;color:var(--ink);background:#fff4da;border-radius:.7rem;padding:.55rem .9rem;width:fit-content;max-width:89%;line-height:1.45}
+footer .wrap.pending-review{margin-top:1rem}
+@media(max-width:1050px){#course .illustrated{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+ .illustrated,#course .illustrated{grid-template-columns:1fr;gap:.85rem}
+ .illustrated article{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;padding:1rem}
+ .step-art{width:3.5rem;grid-row:1/3;margin:auto}
+ .illustrated h3{margin:.15rem 0 0;font-size:1.35rem}
+ .illustrated p{grid-column:1/-1}
+ .everyday .wrap{gap:1.25rem}
+}
