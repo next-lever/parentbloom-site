@@ -178,3 +178,127 @@ if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).s
     button.textContent = "Withdraw Meta consent";
   };
 }
+
+// Unnamed, read-only sample fields. Navigate locally without serializing any form data.
+for (const form of document.querySelectorAll(".practice-form")) {
+  const consent = form.querySelector("input[required]");
+  const error = form.querySelector(".form-error");
+  consent.addEventListener("invalid", event => {
+    event.preventDefault();
+    consent.setAttribute("aria-invalid", "true");
+    consent.setAttribute("aria-describedby", "form-info form-error");
+    error.textContent = "Check the box to preview confirmation. Nothing will be sent.";
+    consent.focus();
+  });
+  consent.addEventListener("change", () => {
+    error.textContent = "";
+    consent.removeAttribute("aria-invalid");
+    consent.setAttribute("aria-describedby", "form-info");
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    location.assign(form.getAttribute("action"));
+  });
+}
+
+// This illustrated walkthrough is replaced by native video at build time when media is supplied.
+for (const film of document.querySelectorAll(".film")) {
+  const button = film.querySelector(".play-tour");
+  if (!button) continue;
+  const frames = film.dataset.preview === "plan" ? [
+    ["Spot the change", "The last song is ending. Sit beside your child."],
+    ["Preview it", "“When the song ends, we turn it off and go to dinner.”"],
+    ["Stay close", "“You wanted more. I’ll walk with you.”"]
+  ] : [
+    ["Spot the change", "The climb slows down. Move closer to the slide."],
+    ["Preview it", "“One more slide, then we walk to the gate.”"],
+    ["Stay close", "“You wanted another turn. I’ll walk with you.”"]
+  ];
+  const label = film.querySelector(".still span");
+  const text = film.querySelector(".still strong");
+  const credit = film.querySelector(".still small");
+  const caption = film.querySelector(".tour-caption");
+  let index = -1;
+  let timer;
+  let paused = false;
+  text.setAttribute("aria-live", "polite");
+  function control(symbol, name) {
+    button.firstElementChild.textContent = symbol;
+    button.setAttribute("aria-label", name);
+    caption.textContent = name + " · Video pending";
+  }
+  function pause() {
+    clearTimeout(timer);
+    timer = null;
+    paused = true;
+    control("▶", "Resume preview");
+  }
+  function advance() {
+    if (index === frames.length - 1) {
+      timer = null;
+      control("↻", "Replay preview");
+      return;
+    }
+    index++;
+    label.textContent = (index + 1) + " / 3 · " + frames[index][0];
+    text.textContent = frames[index][1];
+    credit.hidden = true;
+    film.classList.add("show-step");
+    control("Ⅱ", "Pause preview");
+    timer = setTimeout(advance, 6000);
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (timer) return pause();
+    index = paused ? index - 1 : -1;
+    paused = false;
+    advance();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && timer) pause();
+  });
+}
+
+// Illustrative decisions only. No requests, storage, inbox, scheduler or provider calls.
+for (const panel of document.querySelectorAll("[data-review]")) {
+  const choice = panel.querySelector("select");
+  const decision = panel.querySelector(".decision");
+  const handoff = panel.querySelector(".handoff");
+  const status = panel.querySelector('[role="status"]');
+  const advance = panel.querySelector("[data-advance]");
+  const checks = [...panel.querySelectorAll('input[type="checkbox"]')];
+  const eligible = () => panel.dataset.review === "clip" || ["training", "list"].includes(choice.value);
+  const checked = () => eligible() && checks.every(box => box.checked);
+
+  function reset() {
+    panel.querySelectorAll("[data-case]").forEach(item => {
+      item.hidden = item.dataset.case !== choice.value;
+    });
+    if (!decision) return;
+    decision.hidden = !eligible();
+    handoff.hidden = true;
+    status.textContent = "";
+    checks.forEach(box => box.checked = false);
+    advance.disabled = true;
+  }
+  choice.addEventListener("change", reset);
+  window.addEventListener("pageshow", reset);
+  reset();
+  if (!decision) continue;
+  for (const box of checks) {
+    box.addEventListener("change", () => {
+      handoff.hidden = true;
+      status.textContent = "";
+      advance.disabled = !checked();
+    });
+  }
+  advance.addEventListener("click", () => {
+    if (!checked()) return;
+    handoff.hidden = false;
+    status.textContent = "Review example only. Nothing was sent or published.";
+  });
+  panel.querySelector("[data-hold]").addEventListener("click", () => {
+    reset();
+    status.textContent = "Held for human review. Nothing leaves this page.";
+  });
+}
