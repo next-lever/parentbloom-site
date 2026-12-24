@@ -14,7 +14,7 @@ async function build() {
   fs.mkdirSync(out, {recursive: true});
   fs.mkdirSync(path.join(out, "members"), {recursive:true});
   for (const name of ["CNAME", "members/review.json", "members/portal.js", "members/portal.css", "styles.css", "config.js", "site.js",
-                      "favicon.svg", "park.svg", "social.svg", "hali.png"]) {
+                      "favicon.svg", "park.svg", "social.svg", "hali-portrait.jpg", "hali-training-video.jpg", "hali-program-video.jpg"]) {
     fs.copyFileSync(path.join(__dirname, name), path.join(out, name));
   }
   // Review builds have no live providers, even when opened with a return URL.

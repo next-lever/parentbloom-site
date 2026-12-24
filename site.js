@@ -227,7 +227,7 @@ for (const film of document.querySelectorAll(".film")) {
   function control(symbol, name) {
     button.firstElementChild.textContent = symbol;
     button.setAttribute("aria-label", name);
-    caption.textContent = name + " · Video pending";
+    caption.textContent = name + " · Final recording coming soon";
   }
   function pause() {
     clearTimeout(timer);
