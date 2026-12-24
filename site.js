@@ -181,20 +181,22 @@ if (active && safeLocation && /^[1-9]\d{13,15}$/.test(pixel) && new Set(pixel).s
 
 // Unnamed, read-only sample fields. Navigate locally without serializing any form data.
 for (const form of document.querySelectorAll(".practice-form")) {
-  const consent = form.querySelector("input[required]");
+  const checks = [...form.querySelectorAll("input[required]")];
   const error = form.querySelector(".form-error");
-  consent.addEventListener("invalid", event => {
-    event.preventDefault();
-    consent.setAttribute("aria-invalid", "true");
-    consent.setAttribute("aria-describedby", "form-info form-error");
-    error.textContent = "Check the box to preview confirmation. Nothing will be sent.";
-    consent.focus();
-  });
-  consent.addEventListener("change", () => {
-    error.textContent = "";
-    consent.removeAttribute("aria-invalid");
-    consent.setAttribute("aria-describedby", "form-info");
-  });
+  for (const consent of checks) {
+    consent.addEventListener("invalid", event => {
+      event.preventDefault();
+      consent.setAttribute("aria-invalid", "true");
+      consent.setAttribute("aria-describedby", "form-info form-error");
+      error.textContent = checks.length > 1 ? "Check both boxes to preview confirmation. Nothing will be sent." : "Check the box to preview confirmation. Nothing will be sent.";
+      if (consent === checks.find(box => !box.checked)) consent.focus();
+    });
+    consent.addEventListener("change", () => {
+      if (checks.every(box => box.checked)) error.textContent = "";
+      consent.removeAttribute("aria-invalid");
+      consent.setAttribute("aria-describedby", "form-info");
+    });
+  }
   form.addEventListener("submit", event => {
     event.preventDefault();
     location.assign(form.getAttribute("action"));
@@ -300,5 +302,19 @@ for (const panel of document.querySelectorAll("[data-review]")) {
   panel.querySelector("[data-hold]").addEventListener("click", () => {
     reset();
     status.textContent = "Held for human review. Nothing leaves this page.";
+  });
+}
+
+const menu = document.querySelector(".menu");
+if (menu) {
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+  menu.addEventListener("focusout", e => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
   });
 }
