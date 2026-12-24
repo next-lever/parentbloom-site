@@ -342,3 +342,15 @@ footer .review-pill{font-size:.8rem;color:var(--mint);border-radius:2rem;backgro
 .reel .tour-caption{padding:1.7cqw 1cqw;font-size:clamp(.69rem,3.65cqw,1rem);background:#102922e6}
 .reel.show-step .play-tour span{top:43%}
 .bio .portrait,.meet .portrait,.cover-photo{object-position:50% 50%}
+
+.hero-photo span{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:112%;font-size:clamp(.85rem,3.9vw,1.25rem);padding:.36rem .8rem;text-align:center}
+.bio .portrait{object-position:center 15%}
+.moments>p{margin-bottom:.35rem}
+.scenario-label{display:block;color:var(--leaf);font-size:.86rem;margin-bottom:1.6rem}
+.skill span{color:var(--leaf);font-weight:700}
+@media(max-width:760px){
+ .pitch h1{font-size:clamp(1.25rem,7cqw,2rem)}
+ .hero-photo span{max-width:120%;padding-inline:.55rem}
+ footer .review-pill{font-size:.74rem;padding:.25rem .7rem}
+ .bio h1+p{font-size:clamp(.8rem,3.75vw,.95rem)}
+}
